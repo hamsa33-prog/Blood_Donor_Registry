@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Donors | Blood Registry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom right,#111,#7a0000);
+    color:#fff;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+nav{
+    background:#7a0000;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    color:#fff;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* MAIN */
+.container{
+    padding:40px 60px;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#ff4d4d;
+}
+
+/* FILTER CARD */
+.filter-card{
+    background:#1c1c1c;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:30px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+select,input{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #333;
+    background:#111;
+    color:#fff;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#b30000;
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#7a0000;
+}
+
+/* RESULTS */
+.results{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1c1c1c;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+
+.card h3{
+    color:#ff4d4d;
+}
+
+.card p{
+    font-size:14px;
+    margin:5px 0;
+}
+
+.no-result{
+    margin-top:20px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🩸 Blood Registry</h2>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Search Donors</h1>
+
+    <div class="filter-card">
+        <select id="blood_group">
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+
+        <input type="text" id="city" placeholder="Enter City">
+
+        <button onclick="searchDonors()">Search</button>
+    </div>
+
+    <div class="results" id="results"></div>
+    <div class="no-result" id="noResult"></div>
+</div>
+
+<script>
+async function searchDonors(){
+    const blood_group = document.getElementById("blood_group").value;
+    const city = document.getElementById("city").value;
+
+    let url = "/search-donors?";
+
+    if(blood_group){
+        url += "blood_group=" + blood_group + "&";
+    }
+    if(city){
+        url += "city=" + city;
+    }
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const resultsDiv = document.getElementById("results");
+    const noResult = document.getElementById("noResult");
+
+    resultsDiv.innerHTML = "";
+    noResult.innerHTML = "";
+
+    if(data.length === 0){
+        noResult.innerText = "No donors found.";
+        return;
+    }
+
+    data.forEach(donor=>{
+        const card = `
+            <div class="card">
+                <h3>${donor.name}</h3>
+                <p><strong>Blood Group:</strong> ${donor.blood_group}</p>
+                <p><strong>City:</strong> ${donor.city}</p>
+                <p><strong>Phone:</strong> ${donor.phone || 'N/A'}</p>
+                <p><strong>Email:</strong> ${donor.email}</p>
+            </div>
+        `;
+        resultsDiv.innerHTML += card;
+    });
+}
+</script>
+  
+
+</body>
+</html>

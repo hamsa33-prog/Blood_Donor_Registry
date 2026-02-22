@@ -1,0 +1,215 @@
+/* ===============================
+   GLOBAL STYLES
+================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom right,#111,#7a0000);
+    color:#f8f9fa;
+    min-height:100vh;
+}
+
+/* ===============================
+   NAVBAR
+================================= */
+
+nav{
+    background:#7a0000;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    color:#fff;
+    font-weight:600;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff4d4d;
+}
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container{
+    padding:40px 60px;
+}
+
+/* ===============================
+   CARDS
+================================= */
+
+.card{
+    background:#1c1c1c;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.6);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:25px;
+    border:none;
+    background:#b30000;
+    color:#fff;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#7a0000;
+}
+
+/* ===============================
+   FORMS
+================================= */
+
+form{
+    width:100%;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-size:13px;
+    color:#e5e5e5;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #333;
+    background:#111;
+    color:#fff;
+}
+
+input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:#b30000;
+}
+
+/* ===============================
+   GRID LAYOUT
+================================= */
+
+.grid{
+    display:grid;
+    gap:20px;
+}
+
+.grid-2{
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.grid-3{
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+/* ===============================
+   TABLES
+================================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #333;
+    text-align:left;
+}
+
+th{
+    background:#7a0000;
+}
+
+tr:hover{
+    background:#1f1f1f;
+}
+
+/* ===============================
+   SIDEBAR (Admin)
+================================= */
+
+.sidebar{
+    width:240px;
+    background:#7a0000;
+    padding:25px 20px;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:#fff;
+    padding:12px 10px;
+    margin-bottom:10px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#b30000;
+}
+
+/* ===============================
+   MESSAGE ALERTS
+================================= */
+
+.success{
+    color:#4CAF50;
+    margin-top:10px;
+}
+
+.error{
+    color:#ff4d4d;
+    margin-top:10px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .container{
+        padding:20px;
+    }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#111;
+    color:#f8f9fa;
+}
+
+nav{
+    background:#7a0000;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.container{
+    padding:40px 60px;
+}
+
+.cards{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#1c1c1c;
+    padding:25px;
+    width:250px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card h3{
+    color:#b30000;
+    margin-bottom:10px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 15px;
+    background:#b30000;
+    color:#fff;
+    border-radius:20px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🩸 Dashboard</h2>
+    <div>
+        <a href="/search" class="btn">Search</a>
+        <a href="/admin" class="btn">Admin Panel</a>
+
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+</nav>
+
+<div class="container">
+
+<h2>Welcome to Blood Registry</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>🩺 Check Eligibility</h3>
+        <p>See if you are eligible to donate blood.</p>
+        <a href="/eligibility" class="btn">Check</a>
+    </div>
+
+    <div class="card">
+        <h3>➕ Add Donation</h3>
+        <p>Record your latest blood donation.</p>
+        <a href="/add-donation" class="btn">Add</a>
+
+    </div>
+
+    <div class="card">
+        <h3>🚑 Blood Requests</h3>
+        <p>View active hospital blood requests.</p>
+        <a href="/blood-requests" class="btn">View</a>
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eligibility | Blood Registry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+body{
+    background:linear-gradient(to bottom right,#111,#7a0000);
+    color:#f8f9fa;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+nav{
+    background:#7a0000;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav h2{ color:#fff; }
+nav a{ color:#fff; text-decoration:none; margin-left:20px; }
+
+.container{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 15px;
+    gap:30px;
+}
+
+.card{
+    background:#1c1c1c;
+    width:100%;
+    max-width:500px;
+    padding:35px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+    text-align:center;
+}
+
+.status-icon{
+    font-size:64px;
+    margin-bottom:15px;
+    animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+}
+
+.status-title{
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.status-title.eligible{ color:#4CAF50; }
+.status-title.not-eligible{ color:#ff4d4d; }
+
+.status-sub{
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:25px;
+    line-height:1.6;
+}
+
+.countdown-box{
+    background:#111;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.countdown-box h4{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:#aaa;
+    margin-bottom:10px;
+}
+
+.countdown-grid{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+.countdown-unit{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.countdown-num{
+    font-size:36px;
+    font-weight:700;
+    color:#b30000;
+    line-height:1;
+}
+
+.countdown-label{
+    font-size:11px;
+    color:#aaa;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-top:4px;
+}
+
+.progress-wrap{
+    background:#222;
+    border-radius:30px;
+    height:10px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-bar{
+    height:100%;
+    border-radius:30px;
+    background:linear-gradient(to right,#b30000,#ff4d4d);
+    transition:width 1.2s ease;
+}
+
+.progress-label{
+    font-size:12px;
+    color:#aaa;
+    text-align:right;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    background:#b30000;
+    color:#fff;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:14px;
+    font-weight:500;
+}
+.btn:hover{ background:#7a0000; }
+.btn-outline{
+    background:transparent;
+    border:2px solid #b30000;
+    color:#fff;
+    margin-left:10px;
+}
+.btn-outline:hover{ background:#b30000; }
+
+.history-card{
+    background:#1c1c1c;
+    width:100%;
+    max-width:500px;
+    padding:25px 35px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+.history-card h3{
+    color:#b30000;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+table{ width:100%; border-collapse:collapse; }
+th,td{ padding:10px 8px; text-align:left; font-size:13px; border-bottom:1px solid #2a2a2a; }
+th{ color:#aaa; font-weight:500; }
+td{ color:#f8f9fa; }
+tr:last-child td{ border-bottom:none; }
+tr:hover td{ color:#ff9999; }
+
+.loading{
+    color:#aaa;
+    font-size:14px;
+    text-align:center;
+    padding:20px;
+}
+
+.badge{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:500;
+}
+.badge-green{ background:#1a3a1a; color:#4CAF50; }
+.badge-red{ background:#3a1a1a; color:#ff4d4d; }
+</style>
+</head>
+<body>
+
+<nav>
+    <h2>🩸 Blood Registry</h2>
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Main Status Card -->
+    <div class="card" id="statusCard">
+        <div class="loading" id="loadingMsg">Checking your eligibility...</div>
+    </div>
+
+    <!-- Donation History -->
+    <div class="history-card">
+        <h3>📋 Your Donation History</h3>
+        <div id="historyContent">
+            <div class="loading">Loading history...</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Countdown timer
+let countdownInterval = null;
+
+function startCountdown(nextDateStr) {
+    const nextDate = new Date(nextDateStr);
+    const el = document.getElementById("countdown");
+
+    function update() {
+        const now = new Date();
+        const diff = nextDate - now;
+        if (diff <= 0) {
+            clearInterval(countdownInterval);
+            el.innerHTML = "<span style='color:#4CAF50'>You are now eligible!</span>";
+            return;
+        }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+        const secs = Math.floor((diff % (1000*60)) / 1000);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2,"0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2,"0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2,"0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2,"0");
+    }
+    update();
+    countdownInterval = setInterval(update, 1000);
+}
+
+function renderStatus(data) {
+    const card = document.getElementById("statusCard");
+
+    if (data.eligible) {
+        card.innerHTML = `
+            <div class="status-icon">✅</div>
+            <div class="status-title eligible">You're Eligible to Donate!</div>
+            <p class="status-sub">You meet all requirements to donate blood today. Every donation saves up to 3 lives.</p>
+            <a href="/add-donation" class="btn">Record a Donation</a>
+            <a href="/search" class="btn btn-outline">Find Requests</a>
+        `;
+    } else {
+        const next = new Date(data.next_eligible_date);
+        const now = new Date();
+        const totalMs = 90 * 24 * 60 * 60 * 1000;
+        const elapsed = totalMs - (next - now);
+        const pct = Math.min(100, Math.max(0, Math.round((elapsed / totalMs) * 100)));
+
+        card.innerHTML = `
+            <div class="status-icon">⏳</div>
+            <div class="status-title not-eligible">Not Yet Eligible</div>
+            <p class="status-sub">You need to wait 90 days between donations. Here's your countdown:</p>
+
+            <div class="countdown-box">
+                <h4>Time Until Next Donation</h4>
+                <div class="countdown-grid" id="countdown">
+                    <div class="countdown-unit">
+                        <div class="countdown-num" id="cd-days">--</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-num" id="cd-hours">--</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-num" id="cd-mins">--</div>
+                        <div class="countdown-label">Mins</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-num" id="cd-secs">--</div>
+                        <div class="countdown-label">Secs</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar" style="width:${pct}%"></div>
+            </div>
+            <div class="progress-label">${pct}% of 90-day wait completed</div>
+
+            <p style="font-size:13px;color:#aaa;">Next eligible date: <strong style="color:#fff">${next.toDateString()}</strong></p>
+        `;
+
+        startCountdown(data.next_eligible_date);
+    }
+}
+
+function renderHistory(donations) {
+    const el = document.getElementById("historyContent");
+    if (!donations || donations.length === 0) {
+        el.innerHTML = "<p style='color:#aaa;font-size:14px;'>No donation history found. <a href='/add-donation' style='color:#ff4d4d;'>Add your first donation →</a></p>";
+        return;
+    }
+
+    let rows = donations.map(d => `
+        <tr>
+            <td>${new Date(d.donation_date).toLocaleDateString()}</td>
+            <td>${d.units} unit${d.units > 1 ? "s" : ""}</td>
+            <td>${d.hospital_id || "N/A"}</td>
+            <td>${d.remarks || "—"}</td>
+        </tr>
+    `).join("");
+
+    el.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Units</th>
+                    <th>Hospital</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+        </table>
+    `;
+}
+
+async function loadData() {
+    // Load eligibility status
+    try {
+        const res = await fetch("/eligibility");
+        const data = await res.json();
+        renderStatus(data);
+    } catch (e) {
+        document.getElementById("statusCard").innerHTML = `<p style="color:#ff4d4d;">Failed to load eligibility status.</p>`;
+    }
+
+    // Load donation history
+    try {
+        const res = await fetch("/my-donations");
+        const data = await res.json();
+        renderHistory(data);
+    } catch (e) {
+        document.getElementById("historyContent").innerHTML = `<p style="color:#aaa;font-size:14px;">Could not load donation history.</p>`;
+    }
+}
+
+loadData();
+</script>
+
+</body>
+</html>

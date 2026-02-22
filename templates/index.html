@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donor Registry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #111111;
+            color: #f8f9fa;
+        }
+
+        /* ================= NAVBAR ================= */
+        nav {
+            background-color: #7a0000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+        }
+
+        nav h2 {
+            font-weight: 700;
+            color: #f8f9fa;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f8f9fa;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e5e5e5;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 60px;
+            background: linear-gradient(to right, #111111, #7a0000);
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #f8f9fa;
+        }
+
+        .hero-text span {
+            color: #b30000;
+        }
+
+        .hero-text p {
+            color: #e5e5e5;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #b30000;
+            color: #f8f9fa;
+        }
+
+        .btn-primary:hover {
+            background-color: #7a0000;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #f8f9fa;
+            color: #f8f9fa;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f8f9fa;
+            color: #111111;
+        }
+
+        .hero img {
+            width: 380px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* ================= FEATURES ================= */
+        .features {
+            background-color: #f8f9fa;
+            color: #111111;
+            padding: 70px 40px;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #7a0000;
+            margin-bottom: 50px;
+        }
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-card h3 {
+            color: #b30000;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background-color: #7a0000;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #f8f9fa;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero img {
+                margin-top: 40px;
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🩸 Blood Registry</h2>
+    <div>
+        <a href="/login">Login</a>
+        <a href="/signup">Signup</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Donate Blood. <span>Save Lives.</span></h1>
+        <p>
+            A secure and intelligent blood donor registry system that connects
+            donors with hospitals during emergencies.
+            Track eligibility, post requests, and make a life-saving difference.
+        </p>
+        <button class="btn btn-primary" onclick="window.location.href='/signup'">
+            Become a Donor
+        </button>
+        <button class="btn btn-secondary" onclick="window.location.href='/login'">
+            Login
+        </button>
+    </div>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Blood Donation">
+</section>
+
+<section class="features">
+    <h2>Our Core Features</h2>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>⚡ Instant Requests</h3>
+            <p>Hospitals can quickly post urgent blood requirements.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🩺 Smart Eligibility</h3>
+            <p>Automatic 90-day eligibility tracking after donation.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔐 Secure Roles</h3>
+            <p>Role-based access control for donors and hospitals.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Blood Donor Registry | Saving Lives Every Day ❤️
+</footer>
+
+
+</body>
+</html>
